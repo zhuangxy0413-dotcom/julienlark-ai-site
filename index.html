@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Collaboration Platform | Lark</title>
+  <meta name="description" content="从 AI Friendly 的业务上下文，到 AI Native 的执行闭环，理解 Lark 在 AI 时代的企业协作价值。">
+  <style>
+    :root {
+      --ink: #13212c;
+      --muted: #667481;
+      --line: #dce5ea;
+      --paper: #f7faf9;
+      --white: #ffffff;
+      --cyan: #12a8c7;
+      --green: #36b37e;
+      --coral: #ff6f61;
+      --graphite: #26343f;
+      --shadow: 0 18px 48px rgba(28, 48, 62, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(220, 229, 234, 0.78);
+      background: rgba(247, 250, 249, 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background:
+        radial-gradient(circle at 28% 28%, #fff 0 10%, transparent 11%),
+        conic-gradient(from 210deg, var(--cyan), var(--green), var(--coral), var(--graphite), var(--cyan));
+      box-shadow: 0 10px 24px rgba(18, 168, 199, 0.22);
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .links a:hover {
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 72px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: #0d6f7f;
+      font-size: 14px;
+      font-weight: 720;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 5px rgba(54, 179, 126, 0.13);
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 690px;
+      margin-bottom: 20px;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 660px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 8px;
+      border: 1px solid var(--graphite);
+      background: var(--graphite);
+      color: #fff;
+      font-weight: 720;
+    }
+
+    .button.secondary {
+      border-color: var(--line);
+      background: #fff;
+      color: var(--graphite);
+    }
+
+    .hero-media {
+      overflow: hidden;
+      border: 1px solid rgba(220, 229, 234, 0.92);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin-bottom: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 480px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card, .panel, .timeline-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 10px 28px rgba(28, 48, 62, 0.06);
+    }
+
+    .card {
+      min-height: 230px;
+      padding: 24px;
+    }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .icon.cyan { background: var(--cyan); }
+    .icon.green { background: var(--green); }
+    .icon.coral { background: var(--coral); }
+
+    .card h3, .panel h3, .timeline-item h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .card p, .panel p, .timeline-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .flow-band {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .step {
+      position: relative;
+      min-height: 150px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fff, #f9fcfb);
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--graphite);
+      font-size: 17px;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .tag {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #edf7f5;
+      color: #19705e;
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .scenario-table {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 0.78fr 1.25fr 1.2fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .row:first-child {
+      border-top: 0;
+    }
+
+    .cell {
+      padding: 18px;
+      border-left: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .cell:first-child {
+      border-left: 0;
+      color: var(--ink);
+      font-weight: 760;
+    }
+
+    .row.header .cell {
+      background: #eef6f5;
+      color: var(--graphite);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .timeline-item {
+      padding: 24px;
+    }
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      background: var(--graphite);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .closing {
+      padding-bottom: 80px;
+    }
+
+    .quote {
+      padding: 34px;
+      border-radius: 8px;
+      background: var(--graphite);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .quote h2 {
+      margin-bottom: 12px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .quote p {
+      max-width: 850px;
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-grid,
+      .cards,
+      .layer-grid,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head h2 {
+        margin-bottom: 12px;
+      }
+
+      .links {
+        display: none;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .cell,
+      .cell:first-child {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .row.header {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell nav">
+      <a class="brand" href="#top" aria-label="AI Collaboration Platform">
+        <span class="mark" aria-hidden="true"></span>
+        <span>AI Collaboration Platform</span>
+      </a>
+      <nav class="links" aria-label="页面导航">
+        <a href="#why">为什么</a>
+        <a href="#loop">闭环</a>
+        <a href="#value">价值</a>
+        <a href="#scenes">场景</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>AI Friendly + AI Native</div>
+          <h1>让 AI 读得懂业务，也动得了流程</h1>
+          <p class="lead">AI 的主战场已经从搜索和生成，走向 Agent 与执行。企业真正要建设的，不只是一个 AI 工具，而是 AI 能理解上下文、调用动作、并把结果写回业务的协作平台。</p>
+          <div class="actions">
+            <a class="button" href="#value">查看 Lark 价值</a>
+            <a class="button secondary" href="#roadmap">三阶段路线</a>
+          </div>
+        </div>
+        <figure class="hero-media" aria-label="AI 协作平台概念图">
+          <img src="assets/hero-ai-collaboration.png" alt="由文档、数据、任务和审批构成的 AI 协作闭环概念图">
+        </figure>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="shell">
+        <div class="section-head">
+          <h2>AI 落地的瓶颈，不只是模型能力</h2>
+          <p>当信息分散、判断标准靠经验、流程各自为政时，AI 很难稳定地产生业务结果。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon cyan">01</div>
+            <h3>Context 不完整</h3>
+            <p>聊天、邮件、Excel、会议纪要分散存在，AI 不知道哪一份是正本，也无法判断当前状态。</p>
+          </article>
+          <article class="card">
+            <div class="icon green">02</div>
+            <h3>规则没有结构化</h3>
+            <p>审批标准、SOP、FAQ 和例外处理藏在人的经验里，AI 缺少可复用的业务地图。</p>
+          </article>
+          <article class="card">
+            <div class="icon coral">03</div>
+            <h3>结果没有写回</h3>
+            <p>AI 生成了内容，但没有进入任务、审批、台账和通知，无法形成可追踪的业务闭环。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="loop" class="flow-band">
+      <div class="shell">
+        <div class="section-head">
+          <h2>企业 AI 的闭环路径</h2>
+          <p>价值来自连续动作，而不是一次性生成。</p>
+        </div>
+        <div class="flow" aria-label="AI 业务闭环">
+          <div class="step"><strong>Capture</strong><span>捕捉会话、会议、文档、现场反馈和业务事件。</span></div>
+          <div class="step"><strong>Structure</strong><span>沉淀为 Wiki、Docs、Base 和标准流程。</span></div>
+          <div class="step"><strong>Understand</strong><span>让 AI 理解状态、规则、权限和判断依据。</span></div>
+          <div class="step"><strong>Execute</strong><span>触发任务、审批、通知、更新和协作动作。</span></div>
+          <div class="step"><strong>Write-back</strong><span>把结果回写到业务系统，保留证据与历史。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="value">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Lark 的价值：Context 与 Hands 在同一空间</h2>
+          <p>Lark 不是多一个协作工具，而是把人、AI、Agent 放在同一个业务上下文里工作。</p>
+        </div>
+        <div class="layer-grid">
+          <article class="panel">
+            <span class="tag">Surface</span>
+            <h3>协作入口</h3>
+            <p>Messenger、Meeting 和协同空间，让人和 AI 共享会话、会议与协作现场。</p>
+          </article>
+          <article class="panel">
+            <span class="tag">Context</span>
+            <h3>信息基座</h3>
+            <p>Docs、Wiki、Base、Meeting Notes 汇聚正本、状态、历史与业务知识。</p>
+          </article>
+          <article class="panel">
+            <span class="tag">Hands</span>
+            <h3>执行层</h3>
+            <p>Approval、Task、Workflow、Message 让 AI 能通知、起票、审批和更新。</p>
+          </article>
+          <article class="panel">
+            <span class="tag">Open</span>
+            <h3>开放基础</h3>
+            <p>Open Platform、Lark CLI、API 和权限体系，支撑更灵活、更安全的 Agent 实现。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="scenes">
+      <div class="shell">
+        <div class="section-head">
+          <h2>可复制到多行业的场景</h2>
+          <p>行业不同，方法相同：先整理上下文，再连接动作。</p>
+        </div>
+        <div class="scenario-table">
+          <div class="row header">
+            <div class="cell">行业</div>
+            <div class="cell">AI Friendly</div>
+            <div class="cell">AI Native</div>
+          </div>
+          <div class="row">
+            <div class="cell">零售</div>
+            <div class="cell">把门店日结、FAQ、促销和门店台账结构化。</div>
+            <div class="cell">自动汇总异常、提醒跟进、追踪改善结果。</div>
+          </div>
+          <div class="row">
+            <div class="cell">医疗与护理</div>
+            <div class="cell">沉淀交接、培训、资质、设施和事件记录。</div>
+            <div class="cell">抽取风险、生成待办、强化审计与安全闭环。</div>
+          </div>
+          <div class="row">
+            <div class="cell">建筑</div>
+            <div class="cell">统一进度、图纸变更、照片、审批和协力方信息。</div>
+            <div class="cell">识别差异、创建整改任务、自动推动审批。</div>
+          </div>
+          <div class="row">
+            <div class="cell">后台职能</div>
+            <div class="cell">结构化申请、合同、制度、发票和 FAQ。</div>
+            <div class="cell">自动校验内容、生成回复、写回台账和流程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="shell">
+        <div class="section-head">
+          <h2>三阶段建设路线</h2>
+          <p>从“能读”到“能动”，再到组织级 AI Operating Model。</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="num">1</span>
+            <h3>AI Friendly</h3>
+            <p>整理正本、命名、状态、权限和历史，让 AI 拥有稳定可读的业务地图。</p>
+          </article>
+          <article class="timeline-item">
+            <span class="num">2</span>
+            <h3>AI Native</h3>
+            <p>把任务、审批、消息、工作流与开放能力接上，让 AI 进入真实业务动作。</p>
+          </article>
+          <article class="timeline-item">
+            <span class="num">3</span>
+            <h3>AI Operating Model</h3>
+            <p>让人、AI、Agent 围绕同一上下文协作，形成从决策到执行的组织闭环。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="shell">
+        <div class="quote">
+          <h2>AI 时代的竞争力，取决于 Context 与 Hands 的连接质量</h2>
+          <p>Lark 的核心价值，是把 AI 能读懂的业务上下文，和 AI 能推动的执行动作，放进同一个协作空间。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">Based on the reference: AI時代における企業変革とLarkの価値</div>
+  </footer>
+</body>
+</html>
